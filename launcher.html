@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus Launcher</title>
+  <style>
+    :root {
+      --accent: #a855f7;
+      --bg: #11111b;
+      --panel: #1c1c2b;
+      --text: #f5f3ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      color: var(--accent);
+    }
+
+    .apps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .app {
+      background: var(--panel);
+      border: 1px solid #343449;
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      background: var(--accent);
+      color: white;
+      cursor: pointer;
+      margin: 4px;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #45455a;
+      background: #10101a;
+      color: var(--text);
+      width: 100%;
+      max-width: 400px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🚀 Nexus Launcher</h1>
+    <button onclick="location.href='index.html'">Back to Nexus</button>
+  </header>
+
+  <section>
+    <h2>Search Apps</h2>
+    <input id="search" placeholder="Search apps...">
+  </section>
+
+  <main class="apps" id="apps">
+    <div class="app" data-name="Google">
+      <h2>Google</h2>
+      <button onclick="openApp('https://www.google.com')">Launch</button>
+    </div>
+
+    <div class="app" data-name="YouTube">
+      <h2>YouTube</h2>
+      <button onclick="openApp('https://www.youtube.com')">Launch</button>
+    </div>
+
+    <div class="app" data-name="Drive">
+      <h2>Google Drive</h2>
+      <button onclick="openApp('https://drive.google.com')">Launch</button>
+    </div>
+
+    <div class="app" data-name="ChatGPT">
+      <h2>ChatGPT</h2>
+      <button onclick="openApp('https://chatgpt.com')">Launch</button>
+    </div>
+  </main>
+
+  <script>
+    function openApp(url) {
+      window.open(url, "_blank");
+    }
+
+    document.getElementById("search").addEventListener("input", function () {
+      const query = this.value.toLowerCase();
+
+      document.querySelectorAll(".app").forEach(app => {
+        app.style.display = app.dataset.name.toLowerCase().includes(query)
+          ? ""
+          : "none";
+      });
+    });
+  </script>
+</body>
+</html>

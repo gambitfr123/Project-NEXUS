@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus Dashboard</title>
+  <style>
+    :root {
+      --accent: #a855f7;
+      --bg: #11111b;
+      --panel: #1c1c2b;
+      --text: #f5f3ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--accent);
+    }
+
+    #clock {
+      font-size: 1.2rem;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid #343449;
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    button, input, textarea {
+      font: inherit;
+      border-radius: 8px;
+      border: 1px solid #45455a;
+      padding: 10px;
+    }
+
+    button {
+      background: var(--accent);
+      color: white;
+      cursor: pointer;
+      margin: 4px;
+    }
+
+    input, textarea {
+      width: 100%;
+      background: #10101a;
+      color: var(--text);
+      margin: 6px 0;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .theme-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .theme-buttons button {
+      flex: 1;
+      min-width: 65px;
+    }
+
+    a {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>PROJECT NEXUS</h1>
+    <div id="clock">Loading clock...</div>
+  </header>
+
+  <main class="dashboard">
+    <section class="card">
+      <h2>🎨 Themes</h2>
+      <p>Choose your Nexus colour.</p>
+      <div class="theme-buttons">
+        <button data-theme="#a855f7">Purple</button>
+        <button data-theme="#ef4444">Red</button>
+        <button data-theme="#22c55e">Green</button>
+        <button data-theme="#ec4899">Pink</button>
+        <button data-theme="#f97316">Orange</button>
+        <button data-theme="#3b82f6">Blue</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🚀 App Launcher</h2>
+      <p>Open your Nexus launcher.</p>
+      <button id="launcherButton">Open Launcher</button>
+    </section>
+
+    <section class="card">
+      <h2>📝 Sticky Notes</h2>
+      <textarea id="notes" placeholder="Write a note..."></textarea>
+      <button id="clearNotes">Clear Notes</button>
+    </section>
+
+    <section class="card">
+      <h2>⚡ Quick Links</h2>
+      <button onclick="window.open('https://www.google.com', '_blank')">Google</button>
+      <button onclick="window.open('https://www.youtube.com', '_blank')">YouTube</button>
+      <button onclick="window.open('https://drive.google.com', '_blank')">Drive</button>
+    </section>
+  </main>
+
+  <script>
+    const themeKey = "nexusTheme";
+    const notesKey = "nexusNotes";
+
+    function setTheme(color) {
+      document.documentElement.style.setProperty("--accent", color);
+      localStorage.setItem(themeKey, color);
+    }
+
+    const savedTheme = localStorage.getItem(themeKey);
+    if (savedTheme) {
+      setTheme(savedTheme);
+    }
+
+    document.querySelectorAll("[data-theme]").forEach(button => {
+      button.addEventListener("click", () => {
+        setTheme(button.dataset.theme);
+      });
+    });
+
+    const notes = document.getElementById("notes");
+    notes.value = localStorage.getItem(notesKey) || "";
+
+    notes.addEventListener("input", () => {
+      localStorage.setItem(notesKey, notes.value);
+    });
+
+    document.getElementById("clearNotes").addEventListener("click", () => {
+      notes.value = "";
+      localStorage.removeItem(notesKey);
+    });
+
+    document.getElementById("launcherButton").addEventListener("click", () => {
+      window.location.href = "launcher.html";
+    });
+
+    function updateClock() {
+      document.getElementById("clock").textContent =
+        new Date().toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        });
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
